@@ -208,3 +208,17 @@ FD.slab1D = function (o) {
 };
 /* Exact transmission of a lossless slab (index n, thickness d) in air at normal incidence. */
 FD.slabT = (n, d, lam) => LC.slabT(n, d, lam);
+
+/* ---------- finite-difference TE slab mode solver (Chapter 6), using the tridiagonal tools of thesis-ch2/l3.js ----------
+   Core index n, cladding nc, thickness t, wavelength lam, half window W (all nm), grid step h (nm). E = 0 at |z| = W (PEC walls).
+   Returns the K largest beta^2 as n_eff and their eigenvectors. Cells cut by a face get the average permittivity. */
+FD.slabFD = function (n, nc, t, lam, W, h, K) {
+  const k0 = 2 * Math.PI / lam, M = Math.max(2, Math.round(W / h)), N = 2 * M - 1, z = new Float64Array(N), d = new Float64Array(N), e = 1 / (h * h);
+  for (let i = 0; i < N; i++) { z[i] = (i + 1 - M) * h; const fr = Math.max(0, Math.min(z[i] + h / 2, t / 2) - Math.max(z[i] - h / 2, -t / 2)) / h; const eps = nc * nc + fr * (n * n - nc * nc); d[i] = -2 * e + k0 * k0 * eps; }
+  const hi = k0 * k0 * n * n * 1.0001, lo = k0 * k0 * nc * nc, vals = [], vecs = [];
+  const npos = N - C2L3_countLess(d, e * e, lo);
+  for (let k = 1; k <= Math.min(K, npos); k++) { const v = C2L3_kth(d, e, k, lo, hi); vals.push(v); vecs.push(C2L3_vec(d, e, v)); }
+  return { z, neff: vals.map(v => Math.sqrt(v) / k0), vecs, N, k0 };
+};
+/* Normalized overlap of two real profiles sampled on the same points: |int f g|^2 / (int f^2 int g^2). */
+FD.overlap = (f, g) => { let a = 0, b = 0, c = 0; for (let i = 0; i < f.length; i++) { a += f[i] * g[i]; b += f[i] * f[i]; c += g[i] * g[i]; } return a * a / (b * c || 1); };

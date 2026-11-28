@@ -66,7 +66,7 @@ intu: String.raw`Two communities use the same letters. In 2D FDTD, TE\(_z\) name
 eq: String.raw`\[ \text{membrane TE-like, top view } (xy): \ (E_x, E_y, H_z) = \text{TE}_z \qquad \text{side view } (xz): \ (E_y, H_x, H_z) \]`,
 sym: [["TE (waveguide)", "E transverse to the propagation direction, parallel to the slab"], [String.raw`TE\(_z\) (FDTD)`, "E transverse to the invariant axis z"], ["TE-like, TM-like", "the names for modes of a real 3D membrane strip, which are neither purely TE nor TM"]],
 how: ["Ask which axis the 2D model is invariant along.", "Ask whether E of the mode lies in the simulated plane or along the invariant axis.", "In the plane: the family with H out of plane. Along the invariant axis: the family with E out of plane."],
-say: "Always say which convention you use. A TE-like membrane mode is the TE\(_z\) family in a top-view 2D simulation, but its E points out of the plane in a side-view 2D simulation.",
+say: String.raw`Always say which convention you use. A TE-like membrane mode is the TE\(_z\) family in a top-view 2D simulation, but its E points out of the plane in a side-view 2D simulation.`,
 num: "A strip in a membrane supports TE-like and TM-like modes, not pure TE and TM, because it is confined in two directions.",
 r(fig, ctl) {
   let v = "top";
