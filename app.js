@@ -75,6 +75,9 @@ const LIBRARY = [
         lessons: [], planned: [] },
       { id: "tidy3d", title: "Part 4: Tidy3D for PICs, the commands",
         desc: "Building a PIC simulation in Tidy3D 2.12: Simulation, media and geometry, modes, monitors and results, S-parameters and sweeps, and a worked interlayer coupler and ring.",
+        lessons: [], planned: [] },
+      { id: "optics", title: "Part 5: Coupling optics, from beams to LEDs",
+        desc: "The free space optics behind putting light into a waveguide, aimed at LED to waveguide coupling with lenses and metalenses: a Gaussian beam through a lens and mode matching, coherent and incoherent light, and radiometry and étendue, which set the hard limit on how much LED light a waveguide can take. Builds on FDTD Lessons 4.3 and 6.3 and PIC Part 1 Lesson 3.",
         lessons: [], planned: [] }
     ]
   },
