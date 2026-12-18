@@ -82,6 +82,15 @@ const LIBRARY = [
     ]
   },
   {
+    id: "gci", title: "Photonic Interconnects and Prof. Li's Research",
+    desc: "The theory behind the Penn State group's work on optical links, read paper by paper. Each lecture explains the physics first in plain words, then the equations, with every figure computed live in the page, and ends each card with a Check yourself question instead of an answer.",
+    groups: [
+      { id: "ectc", title: "Lecture series: photonic interconnects in glass core (ECTC 2026)",
+        desc: "Seven lectures that rebuild the theory under Mojumder, Guo, Li and Swaminathan, Photonic interconnects in glass core for AI data center applications (ECTC 2026): weakly guiding waveguides and the V number, femtosecond laser writing, propagation loss and the cut-back method, butt coupling, coupled mode theory and the crosstalk pitch, measuring the index change, and the link budget behind the Tbps/mm²/pJ/bit numbers. Builds on PIC Parts 1 and 5 and FDTD Chapter 6. Theory and the paper's published numbers only.",
+        lessons: [], planned: [] }
+    ]
+  },
+  {
     id: "ml", title: "Machine Learning",
     desc: "Machine learning from the first line of Python to transformers, following AME 5970 and the best open courses (Stanford CS229 and CS231n, Andrew Ng's specializations, Dive into Deep Learning, the Raschka textbook). Every lesson has visuals you control, a card on doing the work with the Claude agent in VS Code, and a 12-question test. Each part ends with a part test.",
     groups: [
